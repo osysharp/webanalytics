@@ -1,0 +1,17 @@
+namespace Osysharp.WebAnalytics;
+
+/// One e-commerce event, in GA4's recommended vocabulary: `view_item`, `add_to_cart`, `begin_checkout`, `purchase`
+/// (and `remove_from_cart`, `refund`…). A page states the events that are TRUE of it — "this page shows product X" —
+/// and the control reports each once per page view; a `purchase` is reported once ever, in that browser.
+public class AnalyticsEvent {
+  public string Name = "";
+  /// What makes two events the same event — a purchase's order reference, a viewed item's id.
+  public string Key = "";
+  public string Currency = "";
+  public decimal Value;
+  /// A purchase's order reference.
+  public string? TransactionId;
+  public decimal Tax;
+  public decimal Shipping;
+  public List<AnalyticsItem> Items = [];
+}

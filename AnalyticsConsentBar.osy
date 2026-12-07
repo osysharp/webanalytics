@@ -1,0 +1,23 @@
+namespace Osysharp.WebAnalytics;
+
+using Osysharp.Ui;
+
+/// The question GA4 needs answered before it may track: a bar along the foot of the page, with a yes and a no of equal
+/// weight — the EU's rule is that refusing is as easy as agreeing.
+[Composable]
+[AllowAnonymous]
+internal component AnalyticsConsentBar(Action accept, Action decline) {
+  render {
+    Box(role: UiRole.Region, label: "Cookies", position: Position.Fixed, bottom: "0", left: "0", right: "0", z: 50,
+        bg: Colors.Surface, borderTW: 1, border: Colors.Border, p: 4) {
+      Row(gap: 4, align: Align.Center, justify: Justify.Between, wrap: Wrapping.Wrap, maxW: "1100px", mx: "auto") {
+        Text("We would like to count visits with Google Analytics, which sets cookies. Nothing is sent to Google unless you agree.",
+             color: Colors.TextSecondary, maxW: Length.Measure);
+        Row(gap: 2) {
+          Button("Decline", onPress: decline);
+          Button("Accept", onPress: accept, tone: Tone.Primary);
+        }
+      }
+    }
+  }
+}

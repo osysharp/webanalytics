@@ -1,0 +1,26 @@
+namespace Osysharp.WebAnalytics;
+
+/// What a page's analytics control is told about the app's setup — the setup, as the browser needs it.
+public class AnalyticsConfig {
+  /// "none", "plausible" or "ga4".
+  public string Provider = "none";
+  public string Domain = "";
+  public string Host = "";
+  public string MeasurementId = "";
+  /// The provider may not track before the visitor agrees (GA4).
+  public bool NeedsConsent = false;
+
+  /// The app's setup, for its pages. Anyone may read it: it is what the page's own script is about to use.
+  [AllowAnonymous]
+  public static AnalyticsConfig Current() {
+    var setup = App.Setting<AnalyticsSetup>();
+    if (setup.Provider == AnalyticsProvider.Plausible && setup.Domain.Trim() != "") {
+      return new AnalyticsConfig { Provider = "plausible", Domain = setup.Domain.Trim(),
+                                   Host = setup.Host.Trim() == "" ? "https://plausible.io" : setup.Host.Trim().TrimEnd('/') };
+    }
+    if (setup.Provider == AnalyticsProvider.GoogleAnalytics && setup.MeasurementId.Trim() != "") {
+      return new AnalyticsConfig { Provider = "ga4", MeasurementId = setup.MeasurementId.Trim(), NeedsConsent = true };
+    }
+    return new AnalyticsConfig();
+  }
+}

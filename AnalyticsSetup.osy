@@ -1,0 +1,18 @@
+namespace Osysharp.WebAnalytics;
+
+/// The app's analytics, set once in its config: `app.Analytics = new AnalyticsSetup { … }`. Read fresh on every page.
+[AppSetting("Analytics")]
+public class AnalyticsSetup {
+  /// Who measures the visits. An organisation that allows only cookieless measurement — or none — may set it for every
+  /// app it runs.
+  [OrgPolicy(OrgPolicyMode.Lock, Name = "Web analytics provider")] public AnalyticsProvider Provider = AnalyticsProvider.None;
+  /// Plausible: the site's domain as it is registered in Plausible — "shop.example.com". A domain under a reserved
+  /// name (`.example`, `.test`, `.invalid`, `.localhost`) cannot be a Plausible site, so its events are recorded on the
+  /// page and never sent — what a demo or a test wants.
+  public string Domain = "";
+  /// Plausible: the server events go to. Your own instance's address when you host Plausible yourself — and then its
+  /// host is what the app grants (`egress browser "stats.example.com";`).
+  public string Host = "https://plausible.io";
+  /// GA4: the web stream's measurement id, "G-XXXXXXXXXX".
+  public string MeasurementId = "";
+}

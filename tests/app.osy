@@ -5,5 +5,5 @@ app AnalyticsKitTests {
   tests "**/*.test.osy";
   use Osysharp.Ui;
   use Osysharp.Http;
-  use Osysharp.WebAnalytics@0 { egress browser "plausible.io"; }
+  use Osysharp.WebAnalytics@1 { egress browser "plausible.io"; }
 }

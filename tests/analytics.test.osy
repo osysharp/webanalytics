@@ -4,7 +4,7 @@ using Osysharp.WebAnalytics;
 
 [Test]
 void the_setup_reaches_the_page_as_the_browser_needs_it() {
-  var config = AnalyticsConfiguration();
+  var config = AnalyticsConfig.Current();
   Assert.Equal("plausible", config.Provider);
   Assert.Equal("kettles.example", config.Domain);
   Assert.Equal("https://plausible.io", config.Host);

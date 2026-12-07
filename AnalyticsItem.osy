@@ -1,0 +1,14 @@
+namespace Osysharp.WebAnalytics;
+
+/// One product in an event — GA4's item (`item_id`, `item_name`, …), which Plausible's events carry as properties.
+public class AnalyticsItem {
+  /// The SKU, else the variant's id — the same id a product feed gives the item.
+  public string Id = "";
+  public string Name = "";
+  public string? Brand;
+  public string? Category;
+  /// A size or a colour.
+  public string? Variant;
+  public decimal Price;
+  public int Quantity = 1;
+}

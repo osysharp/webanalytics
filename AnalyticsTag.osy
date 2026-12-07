@@ -1,0 +1,69 @@
+namespace Osysharp.WebAnalytics;
+
+// Osysharp.WebAnalytics@1 — web analytics for an app's pages (`using Osysharp.WebAnalytics;`).
+//
+// The app says which provider in its config, grants that provider's hosts on its `use`, and puts `Analytics()` in its
+// layout once:
+//
+//     app.Analytics = new AnalyticsSetup { Provider = AnalyticsProvider.Plausible, Domain = "shop.example.com" };
+//     use Osysharp.WebAnalytics@1 { egress browser "plausible.io"; }
+//
+// Every page view is then reported, and whatever `events` the layout hands it — the e-commerce vocabulary below, which
+// is GA4's own (https://developers.google.com/analytics/devguides/collection/ga4/ecommerce). A shop does not write even
+// that: `ShopAnalytics()` in the shop kit derives view_item, add_to_cart, begin_checkout and purchase from the shop's
+// own rows.
+//
+// ⚑ CONSENT. Plausible sets no cookie and keeps no personal data, so it needs none and asks for none. GA4 sets cookies,
+//   and in the EU it may not track before the visitor agrees — so with GA4 the page shows `AnalyticsConsentBar`, and
+//   until the visitor accepts NOTHING of Google's is loaded: no script, no request, no cookie. The visitor's answer is
+//   kept in their own browser.
+
+/// The browser half: loads the provider (Plausible's events API directly — no third-party script; GA4's tag only once
+/// the visitor consents), reports a page view whenever `path` changes, reports `events` once per page view, and an
+/// `add_to_cart` for whatever grows in `cart`. Draws nothing. Use `Analytics()`, which reads the setup and shows the
+/// consent bar, rather than this directly.
+control AnalyticsTag {
+  contractVersion "1.1"
+  participation headless
+  props {
+    [Values(none, plausible, ga4)] string provider = "none";
+    string domain = "";
+    string host = "";
+    string measurementId = "";
+    /// The page being viewed. A change is a page view.
+    string path = "";
+    /// The visitor's answer for a provider that needs one. `unknown` means "use what they answered before, if they did".
+    [Values(unknown, granted, denied)] string consent = "unknown";
+    string currency = "";
+    /// The events true of this page view.
+    AnalyticsEvent[] events = [];
+    /// The visitor's bag — what grows in it is reported as `add_to_cart`.
+    AnalyticsItem[] cart = [];
+  }
+  events {
+    /// The visitor's earlier answer, read from their browser when the page opens — or `unknown`.
+    consentKnown(string state);
+    /// An event was reported (or dropped for want of consent, and will not be tried again) — its `Key`.
+    sent(string key);
+  }
+  probe {
+    /// How many page views and events this page has reported.
+    int sent;
+    /// The last page view reported — its path.
+    string? lastPageView;
+    /// The last of each e-commerce event reported, as "Kiambu AA (250 g)", "1 × Kiambu AA (250 g)",
+    /// "2 items · 330.00 SEK" and "GG-1042 · 330.00 SEK".
+    string? lastViewItem;
+    string? lastAddToCart;
+    string? lastBeginCheckout;
+    string? lastPurchase;
+    /// Purchases reported from this page.
+    int purchases;
+    /// The provider is ready to send: Plausible configured, or GA4's tag loaded.
+    bool loaded;
+    /// The consent in force: granted, denied or unknown.
+    string consent;
+    /// Events are recorded and not sent — Plausible with a reserved domain.
+    bool dryRun;
+  }
+}

@@ -6,7 +6,7 @@ consent GA4 needs in the EU before it may track.
 
 ```osy
 // app.osy — grant the provider's hosts
-use Osysharp.WebAnalytics@0 { egress browser "plausible.io"; }
+use Osysharp.WebAnalytics@1 { egress browser "plausible.io"; }
 
 // config — which provider
 app.Analytics = new AnalyticsSetup { Provider = AnalyticsProvider.Plausible, Domain = "shop.example.com" };
@@ -37,7 +37,7 @@ using Osysharp.WebAnalytics;
 
 [Test]
 void the_setup_reaches_the_page_as_the_browser_needs_it() {
-  var config = AnalyticsConfiguration();
+  var config = AnalyticsConfig.Current();
   Assert.Equal("plausible", config.Provider);
   Assert.Equal("kettles.example", config.Domain);
   Assert.Equal("https://plausible.io", config.Host);

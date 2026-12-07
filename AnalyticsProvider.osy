@@ -1,0 +1,11 @@
+namespace Osysharp.WebAnalytics;
+
+/// Where page views and events go.
+public enum AnalyticsProvider {
+  /// Nothing is loaded or sent.
+  None,
+  /// Plausible (plausible.io, or your own instance) — cookieless; needs no consent.
+  Plausible,
+  /// Google Analytics 4 — loads Google's tag only after the visitor accepts analytics cookies.
+  GoogleAnalytics,
+}

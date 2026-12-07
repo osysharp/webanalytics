@@ -1,0 +1,62 @@
+# restructure.plan — Osysharp.WebAnalytics
+# Written by `osy restructure --plan`. It changes no source: review it in a diff, then choose
+#   a home: add `pin <Name> -> <Type>` under "pins";
+#   a name: edit the third column of its line in the rename list;
+#   a class or an actor stays a type where it is: add `keep <Name>` under "pins";
+#   a narrower member: add `private <Name>` or `internal <Name>` under "pins" (the tool never narrows by itself).
+# Run `osy restructure --plan` again: it keeps your lines and checks each one.
+# `osy restructure --apply` moves exactly the rows below, and refuses a plan the code no longer gives.
+#
+# folder: the whole package
+# 8 declarations: 1 given a home (0 as instance members, 0 beside their type), 0 tied, 2 with no home, 5 stay.
+# names: 1 renamed, 0 need a name, 0 keep theirs.
+
+## dependents — 3 projects use the package: read for what they name, rewritten by --apply, checked and tested with it
+../../Apps/grounds-and-grapes  app
+../shop                        package
+../shop/tests                  app
+
+## docs — 2 pages read, 5 osy samples: rewritten by --apply through the same map; a part of a sample that does not parse is left as it is
+../../Docs/reference/ui/analytics-kit.md
+README.md
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/analytics-kit.md:32
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/analytics-kit.md:38
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/analytics-kit.md:44
+# left untouched, does not parse as Osy#: README.md:8
+
+## homes — name, kind, home, as; why; how many references name it
+AnalyticsConfiguration  function  -> AnalyticsConfig     static              # pinned · 2 references in 2 files
+
+## files — each goes to a file of its own, named after it, beside the one it leaves (the layout: a file is about one thing)
+AnalyticsProvider       enum      -> AnalyticsProvider.osy   # from AnalyticsTag.osy
+AnalyticsSetup          class     -> AnalyticsSetup.osy      # from AnalyticsTag.osy
+AnalyticsConfig         class     -> AnalyticsConfig.osy     # from AnalyticsTag.osy
+AnalyticsItem           class     -> AnalyticsItem.osy       # from AnalyticsTag.osy
+AnalyticsEvent          class     -> AnalyticsEvent.osy      # from AnalyticsTag.osy
+Analytics               component -> Analytics.osy           # from AnalyticsTag.osy
+AnalyticsConsentBar     component -> AnalyticsConsentBar.osy # from AnalyticsTag.osy
+
+## stays
+Analytics               component # a type of its own
+AnalyticsConfig         class     # a class the plan gives members stays its own type
+AnalyticsConsentBar     component # a type of its own
+AnalyticsProvider       enum      # an enum keeps its name and place (it may type a stored field)
+AnalyticsSetup          class     # its full name is a stored key — `Osysharp.WebAnalytics.AnalyticsSetup.<Field>` keys the organization's policy rules and their exceptions — and no migration line renames one
+
+## ties — nothing is guessed: each stays where it is until you pin it
+
+## no home — nothing ties it to one of the folder's types; it stays
+AnalyticsEvent          class     # 9 references in 2 files
+AnalyticsItem           class     # 11 references in 2 files
+
+## could be instance — its first parameter is its home, but it is published by name, a saga undo calls it, it has overloads, a caller passes null or it is [JudgedFor] a parameter, so it stays static
+
+## could be private — every reference is inside its home; the tool never narrows, a reviewer may (`private <Name>` under "pins")
+
+## internal components — public, and drawn only by the package's own components: --apply writes `internal component` (a public component is the package's surface; draw it from an app, or name it in the package's docs, to keep it public)
+
+## pins
+pin AnalyticsConfiguration -> AnalyticsConfig
+
+## rename list — old name, the tool's proposal, the name it gets. Edit the third column to choose another.
+AnalyticsConfiguration  AnalyticsConfig.AnalyticsConfiguration  AnalyticsConfig.Current                 # needs a name: one word (candidate `Configuration`); yours
